@@ -1645,9 +1645,15 @@ p {
     grid-column: 1 / -1;
   }
 
-  /* Mobile Horizontal 1-Card-at-a-Time Carousel for Packages, Fleet & Reviews */
+  /* Stack package, fleet, and review cards on mobile */
   .carousel-wrap {
     position: relative;
+  }
+
+  .tour-packages-section .carousel-btn,
+  .fleet-section .carousel-btn,
+  .reviews-section .carousel-btn {
+    display: none;
   }
 
   .carousel-btn {
@@ -1696,36 +1702,30 @@ p {
   .tour-cards-grid,
   .fleet-grid,
   .reviews-grid {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: nowrap;
-    gap: 16px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-behavior: smooth;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    max-width: 100%;
-    padding: 6px 2px 14px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    overflow: visible;
+    scroll-snap-type: none;
+    max-width: 540px;
+    margin-inline: auto;
+    padding: 6px 0 14px;
   }
 
   .review-card {
     padding: 24px 28px 22px;
   }
 
-  .tour-cards-grid::-webkit-scrollbar,
-  .fleet-grid::-webkit-scrollbar,
-  .reviews-grid::-webkit-scrollbar {
-    display: none;
-  }
-
   .tour-card,
   .fleet-card,
   .review-card {
-    flex: 0 0 100%;
     width: 100%;
-    scroll-snap-align: center;
-    scroll-snap-stop: always;
+  }
+
+  .contact-panel {
+    grid-template-areas:
+      "details"
+      "map";
   }
 
   .rating-pill {
